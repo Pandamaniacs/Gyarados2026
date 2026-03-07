@@ -13,7 +13,7 @@ public class GyroIONavX implements GyroIO {
   }
 
   @Override
-  public void updateInputs(GyroIOInputs inputs) {
+  public void updateInputs(GyroIOInputsAutoLogged inputs) {
     inputs.connected = m_NavX.isConnected();
     inputs.yawPosition = Rotation2d.fromDegrees(getYaw());
     inputs.yawVelocityRadPerSec = Units.degreesToRadians(getYawVelocity());
@@ -27,7 +27,6 @@ public class GyroIONavX implements GyroIO {
     return m_NavX.getRate();
   }
 
-  @Override
   public void zero() {
     m_NavX.reset();
   }

@@ -26,6 +26,7 @@ import frc.robot.subsystems.drive.GyroIONavX;
 import frc.robot.subsystems.drive.ModuleIO;
 import frc.robot.subsystems.drive.ModuleIOGyarados;
 import frc.robot.subsystems.drive.ModuleIOSim;
+import frc.robot.subsystems.shooter.Shooter;
 import frc.robot.util.CommandCustomXboxController;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
@@ -39,8 +40,11 @@ public class RobotContainer {
   // Subsystems
   public final Drive drive;
 
+  public final Shooter shooter = new Shooter();
+
   // Controller
   public final CommandCustomXboxController driverController = new CommandCustomXboxController(0);
+  public final CommandCustomXboxController operatorController = new CommandCustomXboxController(1);
 
   // Dashboard inputs
   private final LoggedDashboardChooser<Command> autoChooser;
@@ -119,17 +123,21 @@ public class RobotContainer {
    * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
    */
   private void configureButtonBindings() {
-    configureRotationModes();
+    configureDriverControls();
   }
 
-  private void configureRotationModes() {
+  private void configureDriverControls() {
         drive.setDefaultCommand(
             DriveCommands.joystickDrive(
                 drive,
                 () -> -driverController.getLeftYSquared(),
                 () -> -driverController.getLeftXSquared(),
                 () -> driverController.getRightXSquared()));
-    
+  }
+
+
+  public void configureOperatorControls() {
+    operatorController.a().whileTrue(shooter.shootFuel());
   }
 
   /**

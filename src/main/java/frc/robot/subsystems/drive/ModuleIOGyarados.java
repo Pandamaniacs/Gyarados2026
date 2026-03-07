@@ -202,7 +202,7 @@ public class ModuleIOGyarados implements ModuleIO {
   }
 
   @Override
-  public void updateInputs(ModuleIOInputs inputs) {
+  public void updateInputs(ModuleIOInputsAutoLogged inputs) {
     // Update drive inputs
     SparkUtil.sparkStickyFault = false;
     SparkUtil.ifOk(
