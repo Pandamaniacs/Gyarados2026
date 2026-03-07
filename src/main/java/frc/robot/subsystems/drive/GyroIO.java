@@ -20,9 +20,8 @@ public interface GyroIO {
   @AutoLog
   public class GyroIOInputs {
     public boolean connected = false;
-    public Rotation2d yaw = new Rotation2d();
-    public Rotation2d yawPosition;
-    public double yawVelocityRadPerSec;
+    public Rotation2d yawPosition = new Rotation2d();
+    public double yawVelocityRadPerSec = 0.0;
   }
 
   public default void updateInputs(GyroIOInputsAutoLogged gyroInputs) {}

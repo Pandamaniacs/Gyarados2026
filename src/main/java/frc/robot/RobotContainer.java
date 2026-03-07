@@ -137,7 +137,7 @@ public class RobotContainer {
 
 
   public void configureOperatorControls() {
-    operatorController.a().whileTrue(shooter.shootFuel());
+    operatorController.a().whileTrue(shooter.shootFuel()).whileFalse(shooter.stopShootingFuel());
   }
 
   /**
